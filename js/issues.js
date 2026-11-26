@@ -332,7 +332,7 @@ function openIssueDetail(id) {
     </div>`).join("");
 
   const photos = (issue.photos || []).map(p =>
-    `<a class="iss-photo" href="${p.dataUrl}" target="_blank" rel="noopener"><img src="${p.dataUrl}" alt="${escapeHtml(p.name || "foto")}"></a>`).join("");
+    `<button type="button" class="iss-photo" data-photo-view="${escapeHtml(p.id)}" aria-label="Apri foto"><img src="${p.dataUrl}" alt="${escapeHtml(p.name || "foto")}"></button>`).join("");
 
   document.getElementById("issueDetailFields").innerHTML = `
     <div class="iss-status-row">
@@ -532,9 +532,96 @@ function issuesRenderSnPicker(query) {
 function issuesRenderFormPhotos() {
   document.getElementById("issFormPhotos").innerHTML = issueDraft.photos.map(p => `
     <div class="iss-photo">
-      <img src="${p.dataUrl}" alt="${escapeHtml(p.name || "foto")}">
+      <img src="${p.dataUrl}" alt="${escapeHtml(p.name || "foto")}" data-photo-view-draft="${escapeHtml(p.id)}">
       <button type="button" class="iss-photo-del" data-photo-delete="${escapeHtml(p.id)}" aria-label="Rimuovi foto">×</button>
     </div>`).join("");
+}
+
+/* -- Visualizzatore foto (dentro l'app) ----------------------------
+   Prima le foto si aprivano con <a href="data:..." target="_blank">:
+   nella PWA installata questo apre il browser esterno e Chrome/Edge
+   bloccano la navigazione verso URL "data:" → pagina bianca.
+   Ora la foto si apre a schermo intero dentro l'app. */
+let issueViewer = null; // { photos, index }
+
+function issueOpenPhotoViewer(photos, id) {
+  if (!photos || !photos.length) return;
+  const index = Math.max(0, photos.findIndex(p => p.id === id));
+  issueViewer = { photos, index };
+  let box = document.getElementById("issPhotoViewer");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "issPhotoViewer";
+    box.className = "iss-viewer";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = `
+      <button type="button" class="iss-viewer-btn close" data-viewer="close" aria-label="Chiudi">×</button>
+      <button type="button" class="iss-viewer-btn prev" data-viewer="prev" aria-label="Foto precedente">‹</button>
+      <img class="iss-viewer-img" alt="">
+      <button type="button" class="iss-viewer-btn next" data-viewer="next" aria-label="Foto successiva">›</button>
+      <div class="iss-viewer-foot">
+        <span class="iss-viewer-name"></span>
+        <a class="iss-viewer-dl" download>Scarica</a>
+      </div>`;
+    document.body.appendChild(box);
+    box.addEventListener("click", e => {
+      const act = e.target.closest("[data-viewer]");
+      if (act) {
+        e.stopPropagation();
+        if (act.dataset.viewer === "close") issueClosePhotoViewer();
+        else issueStepPhotoViewer(act.dataset.viewer === "next" ? 1 : -1);
+        return;
+      }
+      if (e.target === box) issueClosePhotoViewer(); // tocco fuori dalla foto
+    });
+    let touchX = null;
+    box.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) issueStepPhotoViewer(dx < 0 ? 1 : -1);
+    });
+    document.addEventListener("keydown", e => {
+      if (!issueViewer) return;
+      if (e.key === "Escape") issueClosePhotoViewer();
+      if (e.key === "ArrowRight") issueStepPhotoViewer(1);
+      if (e.key === "ArrowLeft") issueStepPhotoViewer(-1);
+    });
+  }
+  issueRenderPhotoViewer();
+  box.classList.add("open");
+  document.body.classList.add("iss-viewer-lock");
+}
+
+function issueRenderPhotoViewer() {
+  const box = document.getElementById("issPhotoViewer");
+  if (!box || !issueViewer) return;
+  const { photos, index } = issueViewer;
+  const p = photos[index];
+  box.querySelector(".iss-viewer-img").src = p.dataUrl;
+  box.querySelector(".iss-viewer-name").textContent =
+    `${p.name || "foto"}${photos.length > 1 ? `  (${index + 1}/${photos.length})` : ""}`;
+  const dl = box.querySelector(".iss-viewer-dl");
+  dl.href = p.dataUrl;
+  dl.download = (p.name || "foto").replace(/\.[^.]+$/, "") + ".jpg";
+  box.querySelector(".prev").hidden = photos.length < 2;
+  box.querySelector(".next").hidden = photos.length < 2;
+}
+
+function issueStepPhotoViewer(delta) {
+  if (!issueViewer || issueViewer.photos.length < 2) return;
+  const n = issueViewer.photos.length;
+  issueViewer.index = (issueViewer.index + delta + n) % n;
+  issueRenderPhotoViewer();
+}
+
+function issueClosePhotoViewer() {
+  const box = document.getElementById("issPhotoViewer");
+  if (box) { box.classList.remove("open"); box.querySelector(".iss-viewer-img").removeAttribute("src"); }
+  document.body.classList.remove("iss-viewer-lock");
+  issueViewer = null;
 }
 
 /* Foto ridimensionate (max 1280 px, JPEG) per tenere leggeri backup e PDF */
@@ -947,6 +1034,8 @@ function issuesBindEvents() {
     const comp = e.target.closest("[data-issue-goto-comp]");
     const outcome = e.target.closest("[data-sol-outcome]");
     const solDel = e.target.closest("[data-sol-delete]");
+    const photoView = e.target.closest("[data-photo-view]");
+    if (photoView) { issueOpenPhotoViewer(issue.photos || [], photoView.dataset.photoView); return; }
     if (comp) { issueGoToComponent(comp.dataset.issueGotoComp); return; }
     if (e.target.closest("#issueEditBtn")) { openIssueForm(issue.id); return; }
     if (e.target.closest("#issueDeleteBtn")) {
@@ -1007,6 +1096,8 @@ function issuesBindEvents() {
       issuesRenderFormPhotos();
       return;
     }
+    const draftPhoto = e.target.closest("[data-photo-view-draft]");
+    if (draftPhoto) { issueOpenPhotoViewer(issueDraft.photos, draftPhoto.dataset.photoViewDraft); return; }
     if (e.target.closest("#issFormCancel")) { navBack(closeIssueFormBack); return; }
     if (e.target.closest("#issFormSave")) { await issueSaveForm(); }
   });

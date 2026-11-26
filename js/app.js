@@ -546,7 +546,7 @@ async function renderMaintenance() {
     container.innerHTML = sns.map(sn => {
       const unit = unitOf(sn);
       const n = folders[sn].length;
-      const sub = [unit && unit.cliente, n ? n + " report" : (dict.maint_no_reports || "nessun report")]
+      const sub = [unit && (unit.cliente + (unit.paese ? " (" + unit.paese + ")" : "")), n ? n + " report" : (dict.maint_no_reports || "nessun report")]
         .filter(Boolean).join(" · ");
       return `
       <button class="procedure-tile sn-folder-tile" data-sn-folder="${escapeHtml(sn)}">
@@ -564,7 +564,22 @@ async function renderMaintenance() {
   if (state.detail && state.detail.type === "sn") renderSnFolderFiles(state.detail.id);
 }
 
-/* Scheda del singolo SPARK (dati da js/fleet.js) + pulsante nuova manutenzione */
+/* Scheda anagrafica del singolo SPARK (dati da js/fleet.js) + pulsante nuova manutenzione */
+const SPARK_PARAM_LABELS = {
+  weightOffset: "Weight offset", weightGain: "Weight gain", laserPosRef: "Laser pos ref",
+  horizWindow: "Horizz alling window", horizCentro: "Horizz alling centro", legSens: "Leg position sens model",
+  actVerWork: "Act ver work pos", actVerIdle: "Act ver idle pos", actHorWork: "Act hor work pos",
+  actHorIdle: "Act hor idle pos", uloadInclOffset: "Uload inclination offset",
+  heavyLoadSpeed: "Heavy load speed", heavyLoadPress: "Heavy load press"
+};
+const SPARK_SCHEDE_LABELS = {
+  rostro: "Scheda rostro (DIS0016202)", hmi: "Scheda HMI (DIS0016201)",
+  motore1: "Scheda motore 1 (DIS0016204)", motore2: "Scheda motore 2 (DIS0016204)",
+  fusibili: "Scheda fusibili (DIS0016203)", gateway: "Scheda gateway (DIS0020986)",
+  caricabatteria: "Scheda caricabatteria (DIS0015828)", contattiera: "Scheda contattiera FS (DIS0016901)",
+  pannello: "Pannello comandi (DIS0019668)"
+};
+
 function snUnitCardHtml(sn) {
   const dict = I18N[state.lang] || I18N.it;
   const unit = typeof sparkFindUnit === "function" ? sparkFindUnit(sn) : null;
@@ -577,17 +592,56 @@ function snUnitCardHtml(sn) {
   const row = (label, value) => value
     ? `<div class="sn-unit-row"><span class="sn-unit-label">${escapeHtml(label)}</span><span class="sn-unit-value">${escapeHtml(value)}</span></div>`
     : "";
+  const section = (title, rows) => rows.trim()
+    ? `<div class="sn-unit-section">${escapeHtml(title)}</div>${rows}`
+    : "";
+  const fold = (title, rows) => rows.trim()
+    ? `<details class="sn-unit-fold"><summary>${escapeHtml(title)}</summary>${rows}</details>`
+    : "";
   const withSn = (tipo, s) => [tipo, s ? "SN " + s : ""].filter(Boolean).join(" · ");
   const barellini = (unit.barellini || []).map(b => withSn(b.tipo, b.sn)).join(" / ");
+  const prod = unit.produzione || {};
+  const coll = unit.collaudo || {};
+  const incl = unit.inclinazione || {};
+  const par = unit.parametri || {};
+  const sch = unit.schede || {};
+  const cicli = unit.cicli || {};
+  const inclTxt = (incl.pos || incl.neg) ? [incl.pos && "positiva " + incl.pos, incl.neg && "negativa " + incl.neg].filter(Boolean).join(" · ") : "";
+  const cicliTxt = (cicli.carico || cicli.scarico) ? [cicli.carico && cicli.carico + " carichi", cicli.scarico && cicli.scarico + " scarichi"].filter(Boolean).join(" · ") : "";
+
+  const ident =
+    row("Cliente", unit.cliente) +
+    row("Cliente (relazione parco)", unit.clienteRelazione) +
+    row("Paese", unit.paese) +
+    row("SPARK-UC", unit.sn) +
+    row("Versione FW", unit.fw);
+  const comp =
+    row("SPARK-FS", unit.fs) +
+    row("Supporto", unit.supporto ? withSn(unit.supporto.tipo, unit.supporto.sn) : "") +
+    row("Barellino", barellini) +
+    row("Power-Pack189", unit.powerPack) +
+    row("B-Charger", unit.bCharger) +
+    row("Elementi aggiuntivi", (unit.extra || []).join(", "));
+  const prodColl =
+    row("Ordine di produzione", prod.ordine) +
+    row("Data di produzione", prod.data) +
+    row("Montatore", prod.montatore) +
+    row("Data collaudo", coll.data) +
+    row("Collaudatore", coll.collaudatore) +
+    row("Inclinazione carico/scarico", inclTxt) +
+    row("Cicli", cicliTxt);
+  const parRows = Object.keys(SPARK_PARAM_LABELS).map(k => row(SPARK_PARAM_LABELS[k], par[k])).join("");
+  const schRows = Object.keys(SPARK_SCHEDE_LABELS).map(k => row(SPARK_SCHEDE_LABELS[k], sch[k])).join("");
+  const note = unit.note ? `<div class="sn-unit-note">${escapeHtml(unit.note)}</div>` : "";
+
   return `
     <div class="sn-unit-card">
-      ${row("Cliente", unit.cliente)}
-      ${row("SPARK-UC", unit.sn)}
-      ${row("SPARK-FS", unit.fs)}
-      ${row("Supporto", unit.supporto ? withSn(unit.supporto.tipo, unit.supporto.sn) : "")}
-      ${row("Barellino", barellini)}
-      ${row("Power-Pack189", unit.powerPack)}
-      ${row("Elementi aggiuntivi", (unit.extra || []).join(", "))}
+      ${section("Identificazione", ident)}
+      ${section("Componenti", comp)}
+      ${section("Produzione e collaudo", prodColl)}
+      ${fold("Parametri di collaudo", parRows)}
+      ${fold("Schede elettroniche (lotto)", schRows)}
+      ${note}
     </div>` + newBtn;
 }
 

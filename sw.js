@@ -5,7 +5,7 @@
    la pulizia della cache vecchia nei dispositivi degli utenti.
    ========================================================================= */
 
-const CACHE_NAME = "spark-doc-hub-v22";
+const CACHE_NAME = "spark-doc-hub-v24";
 
 // File essenziali per far partire l'app anche offline.
 const PRECACHE_URLS = [
