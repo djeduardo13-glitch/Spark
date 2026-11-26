@@ -2777,6 +2777,7 @@
       }
 
       downloadBlob(blob, filename);
+      if (info.sn) saveLastParams(info.sn);
       setStatus('salvata');
       if (saved) {
         showToast('PDF salvato nella cartella SN ' + info.sn + ' e scaricato.');
@@ -2892,6 +2893,55 @@
      Riempie solo i campi vuoti: quello che il tecnico ha già scritto
      non viene toccato. Gli elementi aggiuntivi presenti vengono spuntati.
      ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------
+     PARAMETRI "PRIMA" DALLA MANUTENZIONE PRECEDENTE
+     Alla creazione del PDF i valori "Dopo" (o "Prima" se "Dopo" è vuoto)
+     vengono ricordati su questo dispositivo per l'SN. Alla manutenzione
+     successiva riempiono la colonna "Prima". Se per l'SN non c'è ancora
+     una manutenzione salvata, si usano i valori della scheda di collaudo
+     (unit.parametri in js/fleet.js). Si riempiono solo i campi vuoti.
+     ------------------------------------------------------------------ */
+  const LAST_PARAMS_PREFIX = 'sparkUltimiParametri:';
+  function paramKeys() {
+    return Array.from(document.querySelectorAll('[data-item^="param-"]'))
+      .map(el => el.dataset.item.slice(6));
+  }
+  function saveLastParams(sn) {
+    const key = typeof sparkSnKey === 'function' ? sparkSnKey(sn) : String(sn || '').trim();
+    if (!key) return;
+    const values = {};
+    paramKeys().forEach(k => {
+      const dopo = document.getElementById('param-' + k + '-dopo');
+      const prima = document.getElementById('param-' + k + '-prima');
+      const v = (dopo && dopo.value.trim()) || (prima && prima.value.trim()) || '';
+      if (v) values[k] = v;
+    });
+    if (!Object.keys(values).length) return;
+    try {
+      localStorage.setItem(LAST_PARAMS_PREFIX + key, JSON.stringify({ data: new Date().toISOString(), values }));
+    } catch (e) {}
+  }
+  function loadLastParams(sn) {
+    const key = typeof sparkSnKey === 'function' ? sparkSnKey(sn) : String(sn || '').trim();
+    try {
+      const raw = localStorage.getItem(LAST_PARAMS_PREFIX + key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  // Ritorna 'manutenzione', 'collaudo' o null (nessun dato precedente)
+  function applyPrevParams(sn, unit) {
+    const last = loadLastParams(sn);
+    const values = (last && last.values) || (unit && unit.parametri) || null;
+    if (!values) return null;
+    const vals = Object.assign({}, values);
+    if (unit && unit.fw && !vals.fw) vals.fw = unit.fw;
+    Object.keys(vals).forEach(k => {
+      const el = document.getElementById('param-' + k + '-prima');
+      if (el && !el.value.trim() && vals[k]) el.value = vals[k];
+    });
+    return last ? 'manutenzione' : 'collaudo';
+  }
+
   function applyFleetUnit(unit) {
     const bar = (unit.barellini && unit.barellini[0]) || {};
     const values = {
@@ -2915,15 +2965,17 @@
       const cb = document.querySelector('[data-store-check="' + sparkExtraKey(code) + '"]');
       if (cb) cb.checked = true;
     });
+    return applyPrevParams(unit.sn, unit);
   }
 
   // Scrivendo/scegliendo l'SN SPARK-UC si precompila il resto
   document.getElementById('matricola-spark-uc').addEventListener('change', function() {
     const unit = typeof sparkFindUnit === 'function' ? sparkFindUnit(this.value) : null;
     if (!unit) return;
-    applyFleetUnit(unit);
+    const src = applyFleetUnit(unit);
     persist();
-    showToast('Dati di SN ' + unit.sn + ' (' + unit.cliente + ') precompilati.');
+    showToast('Dati di SN ' + unit.sn + ' (' + unit.cliente + ') precompilati' +
+      (src === 'manutenzione' ? ', parametri dall\'ultima manutenzione.' : src === 'collaudo' ? ', parametri dalla scheda di collaudo.' : '.'));
   });
 
   // Aperto da una cartella S/N: manutenzione-form.html?sn=XXXX
@@ -2945,8 +2997,14 @@
       }
       clearForm();
     }
-    if (unit) applyFleetUnit(unit);
-    else if (!ucEl.value.trim()) ucEl.value = urlSn;
+    let src = null;
+    if (unit) src = applyFleetUnit(unit);
+    else {
+      if (!ucEl.value.trim()) ucEl.value = urlSn;
+      src = applyPrevParams(urlSn, null);
+    }
+    if (src) showToast('Colonna "Prima" dei parametri compilata ' +
+      (src === 'manutenzione' ? 'con i valori dell\'ultima manutenzione.' : 'con i valori della scheda di collaudo.'));
     // Salva i dati precompilati senza segnarli come "modifiche da salvare"
     const wasDraft = getStatus() === 'bozza';
     persist();

@@ -11,10 +11,11 @@
    Per aggiungere uno SPARK basta aggiungere un oggetto a SPARK_FLEET.
    Campi base: sn, cliente, paese, fs, supporto {tipo, sn}, barellini [{tipo, sn}],
    powerPack, bCharger, fw, extra [codici elementi aggiuntivi].
-   Anagrafica (facoltativi): clienteRelazione, produzione {ordine, data, montatore},
-   collaudo {data, collaudatore}, inclinazione {pos, neg}, parametri {...},
-   schede {rostro, hmi, motore1, motore2, fusibili, gateway, caricabatteria,
-   contattiera, pannello}, cicli {carico, scarico}, note.
+   Facoltativi: clienteRelazione, note, parametri {...}.
+   parametri = valori della scheda di collaudo, con le stesse chiavi del modulo
+   (param-<chiave>-prima). Non sono mostrati nella scheda S/N: servono a
+   precompilare la colonna "Prima" di una nuova manutenzione quando per
+   quell'SN non c'è ancora una manutenzione salvata su questo dispositivo.
    ========================================================================= */
 
 /* Menu a tendina del modulo (Foglio2) */
@@ -33,11 +34,7 @@ const SPARK_FLEET = [
     bCharger: "34386",
     fw: "",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "11/07/2025", "collaudatore": "Thomas L.C."},
-    parametri: {"weightOffset": "37.95", "weightGain": "0.41", "laserPosRef": "1200", "horizWindow": "160", "horizCentro": "1300", "legSens": "0", "actVerWork": "2.0", "actVerIdle": "6.9", "actHorWork": "8.9", "actHorIdle": "5.1", "uloadInclOffset": "-2.0", "heavyLoadSpeed": "2300", "heavyLoadPress": "80"},
-    schede: {"rostro": "2307020074", "hmi": "2307020292", "motore1": "2311150736", "motore2": "2307020206", "fusibili": "2311150689", "gateway": "2504150001", "contattiera": "2307020412"},
-    note: "Scheda collaudo formato 2025. Prove con peso eseguite con 250 kg."
+    parametri: {"maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "2300", "heavyloadpress": "80", "actverworkpos": "2.0", "actveridlepos": "6.9", "acthorworkpos": "8.9", "acthoridlepos": "5.1", "laserposref": "1200", "laserunloaddelta": "30", "horizzallingwindow": "160", "horizzallingcentro": "1300", "unlinkanglediffmax": "5.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-2.0", "mininclianitionimuerr": "2.0", "actuatormovingtime": "0.10", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "37.95", "weightgain": "0.41", "systemserialnumber": "34469", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "34470",
@@ -50,11 +47,7 @@ const SPARK_FLEET = [
     bCharger: "34387",
     fw: "7.9 (rostro 3.0)",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "11/07/2025", "collaudatore": ""},
-    parametri: {"weightOffset": "33.45", "weightGain": "0.39", "laserPosRef": "1250", "horizWindow": "160", "horizCentro": "1300", "legSens": "0", "actVerWork": "5.4", "actVerIdle": "4.5", "actHorWork": "8.9", "actHorIdle": "5.1", "uloadInclOffset": "-3.5", "heavyLoadSpeed": "2300", "heavyLoadPress": "80"},
-    schede: {"rostro": "2307020079", "hmi": "2311150604", "motore1": "2307020210", "motore2": "2307020142", "fusibili": "2311150661", "gateway": "2505150001"},
-    note: "Scheda collaudo formato 2025 (solo parametri, pagina verifiche non presente)."
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "2300", "heavyloadpress": "80", "actverworkpos": "5.4", "actveridlepos": "4.5", "acthorworkpos": "8.9", "acthoridlepos": "5.1", "laserposref": "1250", "laserunloaddelta": "30", "horizzallingwindow": "160", "horizzallingcentro": "1300", "unlinkanglediffmax": "10.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3.5", "mininclianitionimuerr": "2.0", "actuatormovingtime": "0.10", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "33.45", "weightgain": "0.39", "systemserialnumber": "34470", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "34471",
@@ -67,11 +60,8 @@ const SPARK_FLEET = [
     bCharger: "",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "14/11/2025", "collaudatore": ""},
-    parametri: {"weightOffset": "35.10", "weightGain": "0.45", "laserPosRef": "1300", "horizWindow": "100", "horizCentro": "1350", "actVerWork": "8.9", "actVerIdle": "7.5", "actHorWork": "10.4", "actHorIdle": "5.3", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2307020073", "motore1": "2307020140", "motore2": "2307020130", "fusibili": "2311150692", "gateway": "2507310001", "caricabatteria": "42038"},
-    note: "Indicato come 'Spagna 1'. Parametri del 03/11/2025. Cinture/maniglie/ruote STR: 'solo STR001'. FS scritto in modo poco leggibile sul foglio FS: preso 34468 dal modulo matricole."
+    note: "Indicato come 'Spagna 1'. FS scritto in modo poco leggibile sul foglio FS: preso 34468 dal modulo matricole.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.9", "actveridlepos": "7.5", "acthorworkpos": "10.4", "acthoridlepos": "5.3", "laserposref": "1300", "laserunloaddelta": "30", "horizzallingwindow": "100", "horizzallingcentro": "1350", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.30", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "35.10", "weightgain": "0.45", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "34472",
@@ -84,11 +74,8 @@ const SPARK_FLEET = [
     bCharger: "",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "14/11/2025", "collaudatore": ""},
-    parametri: {"weightOffset": "34.4", "weightGain": "0.36", "laserPosRef": "1200", "horizWindow": "150", "horizCentro": "1500", "actVerWork": "8.9", "actVerIdle": "8.6", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"caricabatteria": "42038"},
-    note: "Indicato come 'Spagna 2'. FS da verificare: modulo matricole 42621, foglio collaudo FS 34468. Scheda caricabatteria 42038 uguale a 34471 (da verificare). Foglio STR non compilato."
+    note: "Indicato come 'Spagna 2'. FS da verificare: modulo matricole 42621, foglio collaudo FS 34468.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "9.9", "actveridlepos": "8.6", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1200", "laserunloaddelta": "30", "horizzallingwindow": "150", "horizzallingcentro": "1500", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "34.4", "weightgain": "0.36", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "34473",
@@ -101,11 +88,8 @@ const SPARK_FLEET = [
     bCharger: "",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "14/11/2025", "collaudatore": ""},
-    parametri: {"horizWindow": "140", "horizCentro": "1600", "actVerWork": "10.8", "actVerIdle": "8.8", "actHorWork": "10.6", "actHorIdle": "5.9", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"motore2": "2307020147", "caricabatteria": "42041"},
-    note: "Indicato come 'Spagna 3'. Weight offset/gain e Laser pos ref non compilati. Foglio STR e matricola FS sul foglio FS non compilati."
+    note: "Indicato come 'Spagna 3'.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "10.1", "actveridlepos": "8.8", "acthorworkpos": "10.4", "acthoridlepos": "5.9", "laserunloaddelta": "30", "horizzallingwindow": "140", "horizzallingcentro": "1400", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "20", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "42495",
@@ -119,12 +103,7 @@ const SPARK_FLEET = [
     bCharger: "62412",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654-S"],
-    produzione: {"ordine": "17732/10", "data": "13/05/2026", "montatore": "Thomas L.C., Davide Rainone"},
-    collaudo: {"data": "14/05/2026", "collaudatore": "Thomas L.C., Davide Rainone"},
-    inclinazione: {"pos": "10°", "neg": "5°"},
-    parametri: {"weightOffset": "27.00", "weightGain": "0.47", "laserPosRef": "1330", "horizWindow": "250", "horizCentro": "1440", "legSens": "0", "actVerWork": "9.4", "actVerIdle": "8.4", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "250815002", "hmi": "250815009", "motore1": "250815003", "motore2": "250815011", "fusibili": "250815010", "gateway": "2405080152", "caricabatteria": "250815007", "contattiera": "2307020410", "pannello": "250815008"},
-    note: "Power-Pack: etichetta 53583 (a mano 53585). Rampe discesa/salita modificate (6/8/50/80)."
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "6", "stopstepplanedwn": "8", "startstepplaneup": "50", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "9.4", "actveridlepos": "8.4", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1330", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "27.00", "weightgain": "0.47", "systemserialnumber": "42495", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "45257",
@@ -151,12 +130,8 @@ const SPARK_FLEET = [
     bCharger: "",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "", "data": "", "montatore": ""},
-    collaudo: {"data": "", "collaudatore": ""},
-    parametri: {"weightOffset": "32.1", "weightGain": "0.4", "laserPosRef": "1290", "horizWindow": "250", "horizCentro": "1440", "legSens": "0", "actVerWork": "6.2", "actVerIdle": "6.9", "actHorWork": "10", "actHorIdle": "4.6", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"gateway": "2512040003"},
-    cicli: {"carico": "3573", "scarico": "4173"},
-    note: "Scheda di ripristino ('Ripristino 100% Urgence'), senza data. Cicli al momento del ripristino: 3573 carichi / 4173 scarichi. Fogli FS e STR non compilati."
+    note: "Scheda di ripristino ('Ripristino 100% Urgence').",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "6.2", "actveridlepos": "6.9", "acthorworkpos": "10", "acthoridlepos": "4.6", "laserposref": "1290", "laserunloaddelta": "50", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "32.1", "weightgain": "0.4", "loadtotalcycles": "3573", "unloadtotalcycles": "4173"}
   },
   {
     sn: "56808",
@@ -169,11 +144,8 @@ const SPARK_FLEET = [
     bCharger: "56693",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654"],
-    produzione: {"ordine": "18597/30", "data": "06/02/2026", "montatore": "Thomas L.C., Pasquale Basso"},
-    collaudo: {"data": "06/02/2026", "collaudatore": "Thomas L.C., Eduardo Roedel"},
-    parametri: {"weightOffset": "28.30", "weightGain": "0.45", "horizWindow": "140", "horizCentro": "1360", "legSens": "0", "actVerWork": "6.6", "actVerIdle": "5.6", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2311150615", "hmi": "2311150562", "motore1": "2307020127", "motore2": "2307020123", "fusibili": "2312130101", "gateway": "2512040001", "contattiera": "2307020323"},
-    note: "Indicato come 'FR 2'. Due Power-Pack (55340 e 55341). STR001: 56813 (foglio STR e relazione parco); il modulo matricole riporta 56812 (scambio con 56809, da verificare). Spessore costola 1,5."
+    note: "Indicato come 'FR 2'. Due Power-Pack (55340 e 55341). STR001: 56813 (foglio STR e relazione parco); il modulo matricole riporta 56812 (scambio con 56809, da verificare).",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "6.6", "actveridlepos": "5.6", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserunloaddelta": "40", "horizzallingwindow": "140", "horizzallingcentro": "1360", "unlinkanglediffmax": "10.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "28.30", "weightgain": "0.45", "systemserialnumber": "56808", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "56809",
@@ -186,11 +158,8 @@ const SPARK_FLEET = [
     bCharger: "56694",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654"],
-    produzione: {"ordine": "18597/20", "data": "", "montatore": "Thomas L.C., Pasquale Basso"},
-    collaudo: {"data": "06/02/2026", "collaudatore": "Thomas L.C., Eduardo Roedel"},
-    parametri: {"weightOffset": "32.8", "weightGain": "0.44", "laserPosRef": "1350", "horizWindow": "160", "horizCentro": "1380", "legSens": "0", "actVerWork": "5.8", "actVerIdle": "4.7", "actHorWork": "10.4", "actHorIdle": "4.7", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2307020068", "hmi": "2311150595", "motore1": "2307020150", "motore2": "2307020124", "fusibili": "2312130106", "gateway": "2512040002", "contattiera": "2307020349"},
-    note: "Indicato come 'FR 1'. Due Power-Pack (55339 e 55342). STR001: 56812 dalla relazione parco; il modulo matricole riporta 56813 (scambio con 56808, da verificare). Rampe modificate (30/10/85/80)."
+    note: "Indicato come 'FR 1'. Due Power-Pack (55339 e 55342). STR001: 56812 dalla relazione parco; il modulo matricole riporta 56813 (scambio con 56808, da verificare).",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "30", "stopstepplanedwn": "10", "startstepplaneup": "85", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "5.8", "actveridlepos": "4.7", "acthorworkpos": "10.4", "acthoridlepos": "4.7", "laserposref": "1350", "laserunloaddelta": "40", "horizzallingwindow": "160", "horizzallingcentro": "1380", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "32.8", "weightgain": "0.44", "systemserialnumber": "56809", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "58424",
@@ -204,11 +173,8 @@ const SPARK_FLEET = [
     bCharger: "56953",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654"],
-    produzione: {"ordine": "18597 + 20013 + 20014 + 22476", "data": "26/02/2026", "montatore": "Pasquale Basso"},
-    collaudo: {"data": "06/03/2026", "collaudatore": "Thomas L.C."},
-    parametri: {"weightOffset": "28.73", "weightGain": "0.40", "laserPosRef": "1350", "horizWindow": "140", "horizCentro": "1400", "legSens": "0", "actVerWork": "10.1", "actVerIdle": "8.7", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3.0", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130057", "hmi": "2311150570", "motore1": "2307020130", "motore2": "2307020129", "fusibili": "2312130103", "gateway": "2512040006", "contattiera": "2307020315", "pannello": "2602170115"},
-    note: "Due Power-Pack (55344 e 55345). Rampe modificate (30/20/85/80). Parametri dell'08/03/2026."
+    note: "Due Power-Pack (55344 e 55345).",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "30", "stopstepplanedwn": "20", "startstepplaneup": "85", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "10.1", "actveridlepos": "8.7", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1350", "laserunloaddelta": "40", "horizzallingwindow": "140", "unlinkanglediffmax": "10.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3.0", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "28.73", "weightgain": "0.40", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "59024",
@@ -222,12 +188,8 @@ const SPARK_FLEET = [
     bCharger: "33425",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654", "H-RAIL593", "F-RAIL594"],
-    produzione: {"ordine": "18597 + 21748 + 22778 + 20014", "data": "19/03/2026", "montatore": "Pasquale Basso, Thomas L.C."},
-    collaudo: {"data": "19/03/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "10°", "neg": "-3°"},
-    parametri: {"weightOffset": "38.20", "weightGain": "0.39", "laserPosRef": "1350", "horizWindow": "250", "horizCentro": "1360", "legSens": "0", "actVerWork": "9.7", "actVerIdle": "8.6", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130055", "hmi": "2311150589", "motore1": "2307020128", "motore2": "2307020184", "fusibili": "2312130108", "gateway": "2512040004", "contattiera": "2307020354", "pannello": "2602250003"},
-    note: "Indicato come 'Les Dauphins 1' (nel parco precedente: Normandy Ambulances). Due Power-Pack (55320 e 55322). Rampe salita modificate (10/80)."
+    note: "Indicato come 'Les Dauphins 1'. Due Power-Pack (55320 e 55322).",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "10", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "9.7", "actveridlepos": "8.6", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1350", "laserunloaddelta": "50", "horizzallingwindow": "250", "horizzallingcentro": "1360", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "38.20", "weightgain": "0.39", "systemserialnumber": "59024", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "59025",
@@ -241,12 +203,8 @@ const SPARK_FLEET = [
     bCharger: "34096",
     fw: "7.9",
     extra: ["TAB723", "IV-P-DX654", "H-RAIL593", "F-RAIL594"],
-    produzione: {"ordine": "18597 + 21748 + 22476", "data": "19/03/2026", "montatore": "Pasquale Basso, Thomas L.C."},
-    collaudo: {"data": "19/03/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "6°", "neg": "3°"},
-    parametri: {"weightOffset": "38.20", "weightGain": "0.39", "laserPosRef": "1370", "horizWindow": "250", "horizCentro": "1360", "legSens": "0", "actVerWork": "8.7", "actVerIdle": "7.4", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3.0", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130088", "hmi": "2311150581", "motore1": "2307020133", "motore2": "2307020136", "fusibili": "2312130114", "gateway": "2512040005", "contattiera": "2307020403", "pannello": "2602250002"},
-    note: "Indicato come 'Les Dauphins 2'. Due Power-Pack (55319 e 55321). Weight offset/gain corretti a mano sul foglio (38.20 / 0.39, da verificare)."
+    note: "Indicato come 'Les Dauphins 2'. Due Power-Pack (55319 e 55321).",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.7", "actveridlepos": "7.4", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1370", "laserunloaddelta": "60", "horizzallingwindow": "250", "horizzallingcentro": "1360", "unlinkanglediffmax": "10.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3.0", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "38.20", "weightgain": "0.39", "systemserialnumber": "59025", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "61278",
@@ -260,12 +218,8 @@ const SPARK_FLEET = [
     bCharger: "58996",
     fw: "7.9",
     extra: ["HE811", "TAB723", "IV-P-DX654-S"],
-    produzione: {"ordine": "18597 - 20014 - 21748", "data": "02/04/2026", "montatore": "Pasquale Basso, Thomas L.C., Davide Rainone"},
-    collaudo: {"data": "01/04/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "+9°", "neg": "-3°"},
-    parametri: {"weightOffset": "32.1", "weightGain": "0.40", "laserPosRef": "1350", "horizWindow": "250", "horizCentro": "1440", "legSens": "0", "actVerWork": "9.2", "actVerIdle": "7.9", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2307020067", "hmi": "2311150577", "motore1": "2307020132", "motore2": "2307020122", "fusibili": "2312130113", "gateway": "2603260003", "caricabatteria": "2311160518", "contattiera": "2307020337", "pannello": "2602250001"},
-    note: "Altezza piano ambulanza comunicata: 640 mm. Montato su SideSlide Spark: h 125 mm."
+    note: "Altezza piano ambulanza comunicata: 640 mm. Montato su SideSlide Spark: h 125 mm.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "9.2", "actveridlepos": "7.9", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1350", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "0", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "32.1", "weightgain": "0.40", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65494",
@@ -278,12 +232,7 @@ const SPARK_FLEET = [
     bCharger: "65437",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Pasquale Basso"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "+3°", "neg": "-10°"},
-    parametri: {"weightOffset": "30.20", "weightGain": "0.43", "laserPosRef": "1350", "horizWindow": "250", "horizCentro": "1440", "legSens": "1", "actVerWork": "8.8", "actVerIdle": "7.6", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2311150649", "hmi": "2311150559", "motore1": "2312130204", "motore2": "2312130193", "fusibili": "2312130129", "gateway": "2507310002", "contattiera": "2307020331", "pannello": "2602250004"},
-    note: ""
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.8", "actveridlepos": "7.6", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1350", "laserunloaddelta": "60", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "30.20", "weightgain": "0.43", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65495",
@@ -296,12 +245,7 @@ const SPARK_FLEET = [
     bCharger: "65442",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Davide Rainone"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "+3°", "neg": "-7°"},
-    parametri: {"weightOffset": "22.20", "weightGain": "0.46", "laserPosRef": "1300", "horizWindow": "250", "horizCentro": "1440", "legSens": "1", "actVerWork": "8.3", "actVerIdle": "7.0", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130053", "hmi": "2311150586", "motore1": "2404190002", "motore2": "2404190006", "fusibili": "2312130123", "gateway": "2607210103", "pannello": "2607160008"},
-    note: "Weight offset corretto a mano (22.20, da verificare). Laser pos ref corretto a 1300."
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.3", "actveridlepos": "7.0", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1300", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10.0", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.50", "switchrealeasetime": "0.50", "swrelalarmenable": "1", "weightoffset": "22.20", "weightgain": "0.46", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65496",
@@ -314,12 +258,7 @@ const SPARK_FLEET = [
     bCharger: "65441",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Pasquale Basso"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "+3°", "neg": "-7°"},
-    parametri: {"weightOffset": "21.9", "weightGain": "0.48", "laserPosRef": "1350", "horizWindow": "250", "horizCentro": "1460", "legSens": "1", "actVerWork": "9", "actVerIdle": "7.8", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130079", "hmi": "2311150585", "motore1": "2307020143", "motore2": "2312130199", "fusibili": "2312130125", "gateway": "2607210104", "contattiera": "2307020381", "pannello": "2607160005"},
-    note: "Free work press thr impostato a 20 (riferimento 30)."
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "9", "actveridlepos": "7.8", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1350", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1460", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "20", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "21.9", "weightgain": "0.48", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65497",
@@ -332,12 +271,8 @@ const SPARK_FLEET = [
     bCharger: "65439",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Davide Rainone"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "-7°", "neg": "+3°"},
-    parametri: {"weightOffset": "28.00", "weightGain": "0.48", "laserPosRef": "1300", "horizWindow": "250", "horizCentro": "1460", "legSens": "1", "actVerWork": "8.9", "actVerIdle": "7.6", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130083", "hmi": "2311150561", "motore1": "2307020207", "motore2": "2307020186", "fusibili": "2312130120", "gateway": "2607210106", "pannello": "2607160006"},
-    note: "Fornito senza SPARK-FS e senza supporto. Weight offset/gain corretti a mano (28.00 / 0.48, da verificare)."
+    note: "Fornito senza SPARK-FS e senza supporto.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.9", "actveridlepos": "7.6", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1300", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1460", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "28.00", "weightgain": "0.48", "systemserialnumber": "65497", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65498",
@@ -350,12 +285,8 @@ const SPARK_FLEET = [
     bCharger: "65438",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Pasquale Basso"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "-7°", "neg": "+3°"},
-    parametri: {"weightOffset": "24.00", "weightGain": "0.48", "laserPosRef": "1300", "horizWindow": "250", "horizCentro": "1460", "legSens": "1", "actVerWork": "8.2", "actVerIdle": "7.1", "actHorWork": "10.4", "actHorIdle": "6.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130077", "hmi": "2311150582", "motore1": "2307020120", "motore2": "2307020137", "fusibili": "2312130121", "gateway": "2607210107", "pannello": "2607160009"},
-    note: "Fornito senza SPARK-FS, senza barellino e senza supporto."
+    note: "Fornito senza SPARK-FS, senza barellino e senza supporto.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.2", "actveridlepos": "7.1", "acthorworkpos": "10.4", "acthoridlepos": "6.5", "laserposref": "1300", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1460", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "24.00", "weightgain": "0.48", "systemserialnumber": "65498", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "65499",
@@ -368,12 +299,8 @@ const SPARK_FLEET = [
     bCharger: "65440",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/70", "data": "28/08/2026", "montatore": "Davide Rainone"},
-    collaudo: {"data": "28/08/2026", "collaudatore": "Thomas L.C., Pasquale Basso"},
-    inclinazione: {"pos": "-7°", "neg": "+3°"},
-    parametri: {"weightOffset": "31.3", "weightGain": "0.34", "laserPosRef": "1300", "horizWindow": "250", "horizCentro": "1440", "legSens": "1", "actVerWork": "8.6", "actVerIdle": "7.5", "actHorWork": "10.4", "actHorIdle": "4.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130080", "hmi": "2311150593", "motore1": "2311150723", "motore2": "2307020134", "fusibili": "2312130126", "gateway": "2607210108", "pannello": "2607160007"},
-    note: "Fornito senza SPARK-FS, senza barellino e senza supporto. ICCID SIM gateway (note): 89882390000405145387."
+    note: "Fornito senza SPARK-FS, senza barellino e senza supporto. ICCID SIM gateway: 89882390000405145387.",
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8.6", "actveridlepos": "7.5", "acthorworkpos": "10.4", "acthoridlepos": "4.5", "laserposref": "1300", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.5", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "31.3", "weightgain": "0.34", "systemserialnumber": "65499", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "67457",
@@ -386,12 +313,7 @@ const SPARK_FLEET = [
     bCharger: "62067",
     fw: "7.9",
     extra: [],
-    produzione: {"ordine": "18597/180", "data": "09/03/2026", "montatore": "P. Basso, D. Rainone"},
-    collaudo: {"data": "09/03/2026", "collaudatore": "P. Basso, D. Rainone"},
-    inclinazione: {"pos": "-7°", "neg": "+3°"},
-    parametri: {"weightOffset": "32.80", "weightGain": "0.35", "laserPosRef": "1335", "horizWindow": "250", "horizCentro": "1440", "legSens": "1", "actVerWork": "8", "actVerIdle": "6.7", "actHorWork": "10.4", "actHorIdle": "7.5", "uloadInclOffset": "-3", "heavyLoadSpeed": "1500", "heavyLoadPress": "70"},
-    schede: {"rostro": "2312130068", "hmi": "2311150575", "motore1": "2307020135", "motore2": "2307020185", "fusibili": "2312130148", "gateway": "2609080004", "caricabatteria": "2311160519", "contattiera": "2307020336", "pannello": "2609080003"},
-    note: ""
+    parametri: {"fw": "7.9", "maxspeed": "3100", "maxspeedmtheadup": "3000", "maxspeedmtheaddwn": "3000", "maxspeedmtfeetup": "3000", "maxspeedmtfeetdwn": "3000", "startstepplanedwn": "15", "stopstepplanedwn": "10", "startstepplaneup": "100", "stopstepplaneup": "80", "heavyloadspeed": "1500", "heavyloadpress": "70", "actverworkpos": "8", "actveridlepos": "6.7", "acthorworkpos": "10.4", "acthoridlepos": "7.5", "laserposref": "1335", "laserunloaddelta": "40", "horizzallingwindow": "250", "horizzallingcentro": "1440", "unlinkanglediffmax": "10", "powrofftime": "3600", "freeworkpressthr": "30", "legpositionsensmodel": "1", "uloadinclinationoffset": "-3", "mininclianitionimuerr": "0.5", "actuatormovingtime": "0.70", "switchrealeasetime": "0.5", "swrelalarmenable": "1", "weightoffset": "32.80", "weightgain": "0.35", "systemserialnumber": "67457", "loadtotalcycles": "0", "unloadtotalcycles": "0"}
   },
   {
     sn: "22 25999",

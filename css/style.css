@@ -2365,15 +2365,6 @@ button {
   color: var(--ink-soft);
 }
 .sn-unit-section:first-child { margin-top: 6px; }
-.sn-unit-fold { border-top: 1px solid var(--line); padding: 4px 0; }
-.sn-unit-fold summary {
-  cursor: pointer;
-  padding: 8px 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.sn-unit-fold[open] summary { margin-bottom: 2px; }
 .sn-unit-note {
   border-top: 1px solid var(--line);
   padding: 10px 0 8px;
